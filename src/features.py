@@ -34,7 +34,7 @@ class FeatureEngineer(BaseEstimator, TransformerMixin):
     def transform(self, X):
         X = X.copy()
 
-        X["price_per_unit"] = X["Product_Price"] / (X["Order_Quantity"] + 1e-6)
+        X["price_per_unit"] = X["Product_Price"] / (X["Order_Quantity"] + 1e-6)   # avoid /0
         X["discount_ratio"] = X["Discount_Applied"] / (X["Product_Price"] + 1e-6)
         X["actual_price"] = X["Product_Price"] - X["Discount_Applied"]
 

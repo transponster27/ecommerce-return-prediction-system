@@ -36,5 +36,5 @@ def predict(order: OrderInput):                         #Accept one order, parse
         )
 
 
-#uvicorn api.main:app --reload --port 8000
+#uvicorn api.main:app --reload
 #http://127.0.0.1:8000/docs

@@ -3,8 +3,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, roc_auc_score
 from sklearn.model_selection import cross_val_score
-
-from src.data import load_data, clean_data, split_data, inject_signal
+from src.inject_data import load_data, clean_data, split_data, inject_signal
 from src.preprocessing import build_preprocessor
 from src.features import FeatureEngineer
 

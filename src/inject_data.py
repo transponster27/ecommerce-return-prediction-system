@@ -15,10 +15,10 @@ def inject_signal(df):
         + 0.3 * (df["User_Age"] < 25).astype(int)
     )
 
-    noise = np.random.normal(0, 0.3, size=len(df))
-    prob = 1 / (1 + np.exp(-(score + noise)))
+    noise = np.random.normal(0, 0.3, size=len(df))         #real-world variability
+    prob = 1 / (1 + np.exp(-(score + noise)))               #the likelihood of a return
 
-    df[TARGET] = (prob > 0.5).astype(int)
+    df[TARGET] = (prob > 0.5).astype(int)                   #prob is greater than 0.5, the Return_Status is set to 1-returning
     return df
 
 def clean_data(df):
@@ -29,4 +29,4 @@ def split_data(df):
     X = df.drop(columns=[TARGET])
     y = df[TARGET]
 
-    return train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
+    return train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)  #return ratio is preserved in both splits
